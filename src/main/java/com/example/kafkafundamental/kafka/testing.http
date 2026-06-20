@@ -1,0 +1,13 @@
+###
+# curl -i -X POST http://localhost:8080/api/messages
+#  -H "Content-Type: application/json"
+#  -d '{"id":"msg-001","payload":"Successfully triggered sendMessage method!"}'
+POST http://localhost:8080/api/messages
+Content-Type: application/json
+
+{
+  "id": "msg-001",
+  "payload": "Successfully triggered sendMessage method!"
+}
+
+###

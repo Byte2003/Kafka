@@ -4,11 +4,13 @@ import com.example.kafkafundamental.model.ExampleMessage;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.stereotype.Service;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 
 import java.util.List;
 import java.util.Vector;
 
 @Service
+@ConditionalOnProperty(name = "messaging.provider", havingValue = "kafka", matchIfMissing = true)
 public class ExampleListener {
 
     private final List<ExampleMessage> received = new Vector<>();

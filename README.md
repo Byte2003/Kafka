@@ -15,8 +15,7 @@ This project demonstrates:
 
 ### Key Source Files
 
-| File | Purpose |
-|------|---------|
+| File | Purpose |------|
 | `src/main/java/com/example/kafkafundamental/model/ExampleMessage.java` | Message data model (POJO) with id, payload, and timestamp |
 | `src/main/java/com/example/kafkafundamental/kafka/ExampleProducer.java` | Sends messages to Kafka topic using `KafkaTemplate` |
 | `src/main/java/com/example/kafkafundamental/kafka/ExampleListener.java` | Consumes messages from Kafka using `@KafkaListener` annotation |
@@ -24,6 +23,7 @@ This project demonstrates:
 | `src/main/resources/application.properties` | Kafka configuration (broker address, topic name, consumer group, etc.) |
 | `docker-compose.yml` | Docker Compose configuration for Zookeeper, Kafka, and Spring Boot app |
 | `Dockerfile` | Multi-stage Docker image for containerized Spring Boot application |
+|------|---
 
 ### Configuration Files
 
@@ -58,6 +58,37 @@ docker compose version
 ## Quick Start: Running Everything in Docker (Recommended)
 
 The easiest way to get started is to run Zookeeper, Kafka, and the Spring Boot application all together using Docker Compose.
+
+### Switching messaging provider (Kafka <-> RabbitMQ)
+
+This project can run against either Apache Kafka (default) or RabbitMQ. You can switch providers by setting the `messaging.provider` property in `src/main/resources/application.properties` or by passing an environment variable to the container:
+
+- Default (Kafka): `messaging.provider=kafka`
+- RabbitMQ: `messaging.provider=rabbit`
+
+When `messaging.provider=rabbit` the app will use RabbitMQ queue `app.rabbit.queue` (default `example-queue`). Make sure a RabbitMQ broker is available and update your Docker Compose or environment variables accordingly.
+
+### RabbitMQ Management UI (message tracking)
+
+When running RabbitMQ (the `rabbitmq:3-management` image) the Management UI is available at:
+
+```
+http://localhost:15672
+```
+
+Login with the default credentials (if you kept them in `docker-compose.yml`):
+
+- user: `guest`
+- password: `guest`
+
+How to inspect messages:
+
+1. Open the Management UI and click the "Queues" tab.
+2. Select the queue `example-queue` (or the queue name you configured via `app.rabbit.queue`).
+3. Use the "Get messages" section to fetch messages from the queue (you can preview and requeue or delete).
+4. You can also view message rates, consumers, and purge the queue from this UI.
+
+Tip: the Management UI is a convenient way to track/poke messages while developing. For automated monitoring, consider integrating Prometheus exporters or using RabbitMQ's HTTP API.
 
 ### Step 1: Build the Application JAR
 

@@ -1,7 +1,6 @@
 package com.example.kafkafundamental.web;
 
-import com.example.kafkafundamental.kafka.ExampleListener;
-import com.example.kafkafundamental.kafka.ExampleProducer;
+import com.example.kafkafundamental.messaging.MessageService;
 import com.example.kafkafundamental.model.ExampleMessage;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -18,12 +17,10 @@ import java.util.UUID;
 @RequestMapping("/api/messages")
 public class ExampleController {
 
-    private final ExampleProducer producer;
-    private final ExampleListener listener;
+    private final MessageService messageService;
 
-    public ExampleController(ExampleProducer producer, ExampleListener listener) {
-        this.producer = producer;
-        this.listener = listener;
+    public ExampleController(MessageService messageService) {
+        this.messageService = messageService;
     }
 
     @PostMapping
@@ -34,13 +31,13 @@ public class ExampleController {
         if (message.getTimestamp() == null) {
             message.setTimestamp(Instant.now().toEpochMilli());
         }
-        producer.send(message);
+        messageService.send(message);
         return ResponseEntity.accepted().build();
     }
 
     @GetMapping("/received")
     public ResponseEntity<List<ExampleMessage>> getReceivedMessages() {
-        return ResponseEntity.ok(listener.getReceived());
+        return ResponseEntity.ok(messageService.getReceived());
     }
 }
 
